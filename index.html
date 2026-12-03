@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segurança na Internet | Cartilha Digital — Artel</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0369a1;
+      --primary-light: #e0f2fe;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 48px;
+      font-size: 16px;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #0369a1, #0c4a6e);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(3, 105, 161, 0.18);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    header h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 8px; }
+    header p { color: #e0f2fe; font-size: 0.96rem; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 2px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .card ul { padding-left: 20px; margin-top: 8px; }
+    .card li { margin-bottom: 10px; }
+
+    .tip-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .sim-card {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .sim-card p { font-weight: 700; margin-bottom: 12px; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .sim-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .sim-btn:hover { border-color: var(--primary); }
+
+    .result {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Projeto Social de Inclusão Digital • Engenharia de Software (UniCesumar)</span>
+      <h1>Segurança na Internet e Uso Consciente</h1>
+      <p>Cartilha prática preparada para a comunidade e artesãos da <strong>Artel — Laranjeiras do Sul/PR</strong>.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="showTab('whatsapp', this)">1. WhatsApp e Golpes</button>
+      <button class="tab-btn" onclick="showTab('senhas', this)">2. Senhas e Pix</button>
+      <button class="tab-btn" onclick="showTab('privacidade', this)">3. Privacidade</button>
+      <button class="tab-btn" onclick="showTab('simulador', this)">4. É Golpe ou Seguro?</button>
+    </nav>
+
+    <section id="whatsapp" class="section active">
+      <div class="card">
+        <h2>Como proteger seu WhatsApp contra clonagem</h2>
+        <ul>
+          <li><strong>Ative a Confirmação em Duas Etapas:</strong> Abra o WhatsApp &gt; Configurações &gt; Conta &gt; Confirmação em duas etapas &gt; Ativar e crie um PIN de 6 números.</li>
+          <li><strong>Nunca informe códigos recebidos por SMS:</strong> Nenhuma empresa, banco ou suporte técnico pede o código de 6 dígitos que chega por mensagem no seu celular.</li>
+          <li><strong>Desconfie de mensagens urgentes:</strong> Se um parente ou conhecido trocar de número e pedir dinheiro com pressa, ligue para o número antigo antes de fazer qualquer transferência.</li>
+        </ul>
+        <div class="tip-box">
+          <strong>Dica de ouro:</strong> Golpistas usam fotos de perfil públicas para se passar por conhecidos. Ajuste quem vê sua foto em <em>Configurações &gt; Privacidade &gt; Foto do perfil &gt; Meus contatos</em>.
+        </div>
+      </div>
+    </section>
+
+    <section id="senhas" class="section">
+      <div class="card">
+        <h2>Senhas Fortes e Segurança em Pagamentos (Pix)</h2>
+        <ul>
+          <li><strong>Não use datas de nascimento ou sequências (123456):</strong> Prefira misturar duas palavras fáceis de lembrar com números e um símbolo (ex: <em>Artesao#2026</em>).</li>
+          <li><strong>Nunca repita a senha do e-mail principal:</strong> O e-mail é a chave para recuperar todas as suas outras contas.</li>
+          <li><strong>Conferência de Pix nas vendas:</strong> Nunca confie apenas na imagem do comprovante enviada pelo comprador. Sempre abra o aplicativo do banco e confirme se o saldo realmente entrou na conta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="privacidade" class="section">
+      <div class="card">
+        <h2>Navegação Segura e Privacidade</h2>
+        <ul>
+          <li><strong>Cuidado com links de promoções e prêmios:</strong> Não clique em links enviados em grupos prometendo brindes, benefícios do governo ou atualizações cadastrais.</li>
+          <li><strong>Sites oficiais:</strong> Para acessar serviços públicos, digite diretamente <strong>gov.br</strong> no navegador em vez de clicar em anúncios patrocinados no topo das buscas.</li>
+          <li><strong>Documentos pessoais:</strong> Evite enviar fotos de RG, CPF ou cartões bancários em conversas sem necessidade.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="card">
+        <h2>Simulador Prático: É Golpe ou Seguro?</h2>
+
+        <div class="sim-card">
+          <p>1. Você recebe uma mensagem dizendo: "Olá, somos do suporte do WhatsApp. Informe o código de 6 dígitos enviado por SMS para atualizar sua conta."</p>
+          <div class="btn-row">
+            <button class="sim-btn" onclick="avaliar('r1', true, 'Exato! É golpe clássico de clonagem de WhatsApp. Nunca passe códigos de SMS.')">É Golpe!</button>
+            <button class="sim-btn" onclick="avaliar('r1', false, 'Cuidado! O suporte oficial nunca pede código de SMS. Isso entrega sua conta ao golpista.')">É Seguro</button>
+          </div>
+          <div id="r1" class="result"></div>
+        </div>
+
+        <div class="sim-card">
+          <p>2. Um cliente envia a foto de um comprovante de Pix, mas o valor ainda não aparece no extrato do aplicativo do seu banco.</p>
+          <div class="btn-row">
+            <button class="sim-btn" onclick="avaliar('r2', true, 'Correto! Comprovantes em imagem podem ser falsificados. Só libere após conferir no extrato do banco.')">Aguardar cair no extrato</button>
+            <button class="sim-btn" onclick="avaliar('r2', false, 'Atenção! Golpistas editam comprovantes falsos ou agendam Pix e cancelam depois.')">Liberar o produto na hora</button>
+          </div>
+          <div id="r2" class="result"></div>
+        </div>
+
+        <div class="sim-card">
+          <p>3. Você configura seu WhatsApp para mostrar sua foto de perfil apenas para "Meus contatos" e ativa o PIN de 6 dígitos.</p>
+          <div class="btn-row">
+            <button class="sim-btn" onclick="avaliar('r3', false, 'Na verdade essa é uma ótima medida de proteção contra golpistas!')">É Golpe!</button>
+            <button class="sim-btn" onclick="avaliar('r3', true, 'Perfeito! Essas duas configurações bloqueiam a maioria das tentativas de clonagem.')">É Seguro (Boa prática)</button>
+          </div>
+          <div id="r3" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Desenvolvido por Thiago Walczinski Lucinski • Engenharia de Software (UniCesumar) • 2026
+    </footer>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function avaliar(id, ok, msg) {
+      const el = document.getElementById(id);
+      el.style.color = ok ? '#15803d' : '#b91c1c';
+      el.innerText = msg;
+    }
+  </script>
+</body>
+</html>
